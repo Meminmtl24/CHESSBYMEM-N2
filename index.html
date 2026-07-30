@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangi Efsanevi Satranç Oyuncususun? | Satranç Kişilik Testi</title>
+    <meta name="description" content="10 soruluk özel satranç testini çöz, oyun tarzını analiz et ve tarihteki hangi dünya şampiyonuna benzediğini hemen öğren!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Arka Plan Görsel & Izgara Efekti -->
+    <div class="bg-overlay"></div>
+    <div class="bg-chessboard"></div>
+
+    <div class="app-container">
+        <!-- HEADER / BRANDING -->
+        <header class="main-header">
+            <div class="logo">
+                <i class="fa-solid => fa-chess-knight logo-icon"></i>
+                <span class="logo-text">CHESS<span>MIND</span></span>
+            </div>
+            <div class="sound-toggle" id="soundToggle" title="Ses Efektlerini Aç/Kapat">
+                <i class="fa-solid fa-volume-high"></i>
+            </div>
+        </header>
+
+        <!-- EKRAN 1: BASTA / GİRİŞ EKRANI -->
+        <section id="welcomeScreen" class="screen active">
+            <div class="hero-card glass-panel">
+                <div class="badge-tag"><i class="fa-solid fa-crown"></i> 10 Soruluk Özel Analiz</div>
+                <h1 class="hero-title">Hangi Efsanevi Satranç Oyuncususun?</h1>
+                <p class="hero-description">
+                    Satranç tahtasındaki her kararınız zihninizin bir yansımasıdır. 
+                    Taktiksel fedalar mı yaparsınız, yoksa rakibinizi pozisyonel bir kıskaca mı alırsınız? 
+                    10 soruya yanıt verin, oyun tarzınızı 6 parametrede analiz edelim ve tarihteki ruh ikiziniz olan Dünya Şampiyonunu ortaya çıkaralım!
+                </p>
+
+                <div class="player-previews">
+                    <div class="mini-player" title="Garry Kasparov">🏆 Kasparov</div>
+                    <div class="mini-player" title="Mikhail Tal">🧙‍♂️ Tal</div>
+                    <div class="mini-player" title="Bobby Fischer">👑 Fischer</div>
+                    <div class="mini-player" title="Anatoly Karpov">🐍 Karpov</div>
+                    <div class="mini-player" title="Magnus Carlsen">🧠 Carlsen</div>
+                    <div class="mini-player" title="José Raúl Capablanca">✨ Capablanca</div>
+                </div>
+
+                <div class="hero-actions">
+                    <button id="startBtn" class="btn btn-primary pulse">
+                        <span>TESTE BAŞLA</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EKRAN 2: TEST / SORU EKRANI -->
+        <section id="quizScreen" class="screen">
+            <div class="quiz-card glass-panel">
+                <!-- İlerleme Çubuğu -->
+                <div class="quiz-header">
+                    <div class="progress-info">
+                        <span id="questionCategory" class="category-badge">Açılış & Felsefe</span>
+                        <span id="questionTracker" class="question-number">Soru 1 / 10</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="progressBar" class="progress-bar-fill" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Soru Gövdesi -->
+                <div class="question-body">
+                    <h2 id="questionTitle" class="question-subtitle">Oyunun Henüz Başındasın</h2>
+                    <p id="questionText" class="question-text">
+                        Beyaz taşlarla oyuna başlıyorsun. Rakibini mat etmek veya üstünlük sağlamak için açılışta ilk hedefin ne olur?
+                    </p>
+                </div>
+
+                <!-- Seçenekler -->
+                <div id="optionsContainer" class="options-grid">
+                    <!-- Dinamik doldurulacak -->
+                </div>
+
+                <!-- Navigasyon Butonları -->
+                <div class="quiz-footer">
+                    <button id="prevBtn" class="btn btn-secondary" disabled>
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Önceki Soru</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EKRAN 3: SONUÇ EKRANI -->
+        <section id="resultScreen" class="screen">
+            <div class="result-card glass-panel">
+                <div class="result-header">
+                    <div class="match-badge">
+                        <span class="match-label">TARZ EŞLEŞMESİ</span>
+                        <span id="matchPercentage" class="match-rate">%94 UYUM</span>
+                    </div>
+                </div>
+
+                <!-- Oyuncu Profil Özeti -->
+                <div class="player-main-profile">
+                    <div id="playerAvatar" class="player-avatar">🏆</div>
+                    <div class="player-identity">
+                        <span id="playerArchetype" class="archetype-badge">Dinamik Saldırgan & Taktik Deha</span>
+                        <h2 id="playerName" class="player-name">Garry Kasparov</h2>
+                        <div id="playerEra" class="player-era">1985 - 2000 Dünya Şampiyonu</div>
+                        <div id="playerTitle" class="player-subtitle">"Baskının ve Hesaplamanın Efsanevi Kralı"</div>
+                    </div>
+                </div>
+
+                <!-- Alıntı Kartı -->
+                <div class="quote-box">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p id="playerQuote" class="quote-text">"Satranç zihinsel bir işkencedir..."</p>
+                </div>
+
+                <!-- Detaylı Açıklama -->
+                <div class="description-box">
+                    <h3><i class="fa-solid fa-chess-board"></i> Oyun Tarzın ve Analizin</h3>
+                    <p id="playerDescription">
+                        Sen tam bir Kasparov’sun! Masada inanılmaz bir enerji ve rakibini boğan bir saldırı gücün var.
+                    </p>
+                </div>
+
+                <!-- İstatistik & Yetenek Grafiği -->
+                <div class="traits-container">
+                    <h3><i class="fa-solid fa-chart-radar"></i> Oyun Parametreleri Karşılaştırması</h3>
+                    <div id="traitsGrid" class="traits-grid">
+                        <!-- Dinamik Yüklenecek -->
+                    </div>
+                </div>
+
+                <!-- Öne Çıkan Efsanevi Maç -->
+                <div class="famous-game-box">
+                    <i class="fa-solid fa-trophy game-icon"></i>
+                    <div>
+                        <span class="box-label">İncelemen Gereken İkonik Maç:</span>
+                        <div id="playerFamousGame" class="game-title">Kasparov vs. Topalov (1999)</div>
+                    </div>
+                </div>
+
+                <!-- Aksiyon Butonları -->
+                <div class="result-actions">
+                    <button id="restartBtn" class="btn btn-primary">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>TESTİ TEKRAR ÇÖZ</span>
+                    </button>
+                    <button id="shareBtn" class="btn btn-secondary">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <span>SONUCU PAYLAŞ</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>Satranç Kişilik Testi &copy; 2026 | Antigravity AI Powered</p>
+        </footer>
+    </div>
+
+    <!-- Bildirim Popup -->
+    <div id="toast" class="toast">Kopyalandı!</div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
